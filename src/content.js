@@ -48,7 +48,7 @@ const content = {
     {
       heading: 'Mission',
       paragraphs: [
-        'To nurture the upcoming sprouts on the pristine Islaam through the Book of Allah and the authentic Sunnah of the Prophet (s.a.w), in tandem with the understanding of the Pious Predecessors.',
+        'To nurture the emerging generations on the pristine Islaam through the Book of Allah and the authentic Sunnah of the Prophet (s.a.w), in tandem with the understanding of the Pious Predecessors.',
       ],
     },
     {
