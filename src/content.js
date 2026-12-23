@@ -19,6 +19,11 @@ export const examQuestions = [
 const content = {
   name: 'Ahlul Kitaab Was-Sunnah Academy',
   tagline: 'An academy for Islamic and Arabic studies.',
+  motto: {
+    arabic: 'تربية النفوس وإحياء الأخلاق والقيم',
+    english: 'Nurturing Souls and Fostering Moral Revival',
+    label: 'Our motto',
+  },
   arabic: ['أكاديمية أهل الكتاب والسنة', 'للدراسات الإسلامية والعربية'],
   address: 'Al-Qireenah Central Mosque, Bàbá Ọ́dẹ, Offin Ile',
   cacNumber: '7465124',
@@ -51,6 +56,22 @@ const content = {
       paragraphs: [
         'To see, in the nearest future, well-Islamically groomed individuals occupying integral positions to restore orderliness in all ramifications of our societies.',
       ],
+    },
+    {
+      heading: 'Population and admission',
+      introduction:
+        'The Academy commenced its educational activities on 16th October, 2023. Before the end of that same year, a total of 25 students had been admitted.',
+      figures: [
+        { value: 25, label: 'admitted in 2023' },
+        { value: 111, label: 'admitted since inception' },
+        { value: 85, label: 'currently enrolled' },
+      ],
+      paragraphs: [
+        'Since its establishment, the Academy has continued to record encouraging progress in student enrolment. Our sequential admission register has reached 111. Of this number, 85 learners are currently enrolled and actively receiving their education at the Academy, while the remaining 26 are no longer on the current student roll.',
+      ],
+      closing:
+        'We remain grateful to Almighty Allah for this progress and pray that He continues to bless the Academy with growth, sincerity and beneficial educational outcomes.',
+      note: 'Figures as of December 2026',
     },
     {
       heading: 'The Founder',

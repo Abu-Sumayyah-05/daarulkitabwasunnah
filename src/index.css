@@ -26,7 +26,6 @@
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--color-clay);
@@ -56,7 +55,9 @@ input:focus-visible {
 }
 
 .page-width {
-  width: min(100% - 40px, 1024px);
+  width: min(100%, 1064px);
+  min-width: 0;
+  padding-inline: 20px;
   margin-inline: auto;
 }
 
@@ -189,6 +190,19 @@ input:focus-visible {
   line-height: 1.5;
 }
 
+.cac-badge {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-clay);
+  color: var(--color-clay);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .hero-actions {
   display: flex;
   align-items: center;
@@ -251,7 +265,8 @@ input:focus-visible {
 }
 
 .slate.is-entered {
-  animation: slate-drop-swing 2.2s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  --slate-entrance-duration: 2.2s;
+  animation: slate-drop-swing var(--slate-entrance-duration) cubic-bezier(0.2, 0.75, 0.3, 1) both;
 }
 
 .slate-art {
@@ -336,9 +351,20 @@ input:focus-visible {
   }
 }
 
+@keyframes slate-drop-mobile {
+  0% {
+    transform: translateY(-30px) rotate(-2deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
 .slate.is-entered .slate-line {
   clip-path: inset(0 0 0 100%);
-  animation: slate-write 800ms ease-out calc(2.2s + var(--line-index) * 400ms) both;
+  animation: slate-write 800ms ease-out calc(var(--slate-entrance-duration, 2.2s) + var(--line-index) * 400ms) both;
 }
 
 .slate.is-entered.replay-writing .slate-line {
@@ -368,53 +394,54 @@ input:focus-visible {
   }
 }
 
-.hadith-band {
+.motto-band {
   color: var(--color-ink);
   background: var(--color-sun);
 }
 
-.hadith-inner {
+.motto-inner {
   padding-block: 30px 28px;
 }
 
-.hadith-arabic,
+.motto-arabic,
 .study-row p,
 .footer-arabic {
   font-family: var(--font-arabic);
   line-height: 1.8;
 }
 
-.hadith-arabic {
+.motto-arabic {
   margin: 0 0 4px;
   font-size: clamp(2.2rem, 6vw, 3.4rem);
   text-align: right;
 }
 
-.hadith-word {
+.motto-word {
   display: inline-block;
   white-space: nowrap;
 }
 
-.hadith-arabic.is-entered .hadith-word {
+.motto-arabic.is-entered .motto-word {
   opacity: 0;
-  animation: hadith-word-in 500ms ease-out calc(var(--word-index) * 350ms) both;
+  animation: motto-word-in 500ms ease-out calc(var(--word-index) * 350ms) both;
 }
 
-@keyframes hadith-word-in {
-  to {
-    opacity: 1;
-  }
-}
-
-.hadith-translation {
+.motto-english {
+  margin: 0;
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   font-weight: 800;
   line-height: 1.4;
 }
 
-.hadith-source {
-  margin-top: 5px;
+.motto-label {
+  margin: 5px 0 0;
   font-size: 0.9rem;
+}
+
+@keyframes motto-word-in {
+  to {
+    opacity: 1;
+  }
 }
 
 .studies-section {
@@ -488,7 +515,8 @@ input:focus-visible {
 }
 
 .content-column {
-  width: min(100% - 40px, 768px);
+  width: min(100%, 808px);
+  padding-inline: 20px;
   margin-inline: auto;
   font-size: 1.15rem;
   line-height: 1.7;
@@ -500,6 +528,20 @@ input:focus-visible {
 
 .content-section + .content-section {
   margin-top: 32px;
+}
+
+.section-heading-highlight {
+  display: inline;
+  padding-inline: 0.12em;
+  color: var(--color-ink);
+  background: var(--color-sun);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.section-heading-highlight-green {
+  color: var(--color-clay);
+  background: var(--color-green);
 }
 
 .content-section h2 {
@@ -521,6 +563,43 @@ input:focus-visible {
 
 .content-section p + p {
   margin-top: 12px;
+}
+
+.population-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 26px;
+}
+
+.population-figure {
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--color-green);
+}
+
+.population-value {
+  display: block;
+  color: var(--color-green);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.population-label {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.population-closing,
+.population-note {
+  margin-top: 16px !important;
+}
+
+.population-note {
+  font-size: 0.9rem;
 }
 
 .content-section ul {
@@ -979,6 +1058,11 @@ input:focus-visible {
     cursor: pointer;
   }
 
+  .slate.is-entered {
+    --slate-entrance-duration: 700ms;
+    animation-name: slate-drop-mobile;
+  }
+
   .main-nav {
     display: none;
     width: 100%;
@@ -993,6 +1077,11 @@ input:focus-visible {
   .subjects-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .population-figures {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .subject-group h3 {
@@ -1073,8 +1162,8 @@ input:focus-visible {
     transform: rotate(-2deg);
   }
 
-  .hadith-word,
-  .hadith-arabic.is-entered .hadith-word {
+  .motto-word,
+  .motto-arabic.is-entered .motto-word {
     opacity: 1;
     animation: none;
   }

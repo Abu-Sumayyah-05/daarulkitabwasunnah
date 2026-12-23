@@ -1,6 +1,6 @@
 import content from './content.js'
 import Slate from './Slate.jsx'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 const pageTitles = {
   about: 'About',
@@ -21,6 +21,11 @@ function HomePage() {
               <span className="no-wrap">Was-Sunnah</span>
             </h1>
             <p className="hero-tagline">{content.tagline}</p>
+            {content.cacNumber && (
+              <p className="cac-badge">
+                Registered with CAC, Nigeria · No. {content.cacNumber}
+              </p>
+            )}
             <div className="hero-actions">
               <a className="button button-sun" href="#admission">
                 Apply for admission
@@ -36,16 +41,16 @@ function HomePage() {
         </div>
       </section>
 
-      <HadithBand />
+      <MottoBand />
 
       <section className="studies-section">
         <div className="page-width studies-list">
           <div className="study-row">
-            <h2>Islamic studies</h2>
+            <SectionHeading>Islamic studies</SectionHeading>
             <p dir="rtl" lang="ar">الدراسات الإسلامية</p>
           </div>
           <div className="study-row">
-            <h2>Arabic studies</h2>
+            <SectionHeading>Arabic studies</SectionHeading>
             <p dir="rtl" lang="ar">الدراسات العربية</p>
           </div>
           <a className="programmes-link" href="#programmes">See our programmes</a>
@@ -55,10 +60,10 @@ function HomePage() {
   )
 }
 
-function HadithBand() {
+function MottoBand() {
   const bandRef = useRef(null)
   const [hasEntered, setHasEntered] = useState(false)
-  const words = 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ'.split(' ')
+  const words = content.motto.arabic.split(' ')
 
   useEffect(() => {
     if (typeof window.IntersectionObserver !== 'function' || !bandRef.current) return undefined
@@ -75,21 +80,36 @@ function HadithBand() {
   }, [])
 
   return (
-    <section className="hadith-band" aria-label="Hadith" ref={bandRef}>
-      <div className="page-width hadith-inner">
-        <p className={hasEntered ? 'hadith-arabic is-entered' : 'hadith-arabic'} dir="rtl" lang="ar">
-          {words.map((word, index) => (
-            <span className="hadith-word" key={`${word}-${index}`} style={{ '--word-index': index }}>
-              {word}{index < words.length - 1 ? ' ' : ''}
-            </span>
-          ))}
+    <section className="motto-band" aria-label={content.motto.label} ref={bandRef}>
+      <div className="page-width motto-inner">
+        <p className={hasEntered ? 'motto-arabic is-entered' : 'motto-arabic'} dir="rtl" lang="ar">
+          <span className="section-heading-highlight section-heading-highlight-green">
+            {words.map((word, index) => (
+              <Fragment key={`${word}-${index}`}>
+                <span className="motto-word" style={{ '--word-index': index }}>
+                  {word}
+                </span>
+                {index < words.length - 1 ? ' ' : null}
+              </Fragment>
+            ))}
+          </span>
         </p>
-        <p className="hadith-translation">
-          The best of you are those who learn the Qur&apos;an and teach it.
-        </p>
-        <p className="hadith-source">Sahih al-Bukhari 5027</p>
+        <SectionHeading as="h2" className="motto-english" highlightClass="section-heading-highlight-green">
+          {content.motto.english}
+        </SectionHeading>
+        <p className="motto-label">{content.motto.label}</p>
       </div>
     </section>
+  )
+}
+
+function SectionHeading({ as: Heading = 'h2', className = '', highlightClass = '', children }) {
+  const highlightClasses = ['section-heading-highlight', highlightClass].filter(Boolean).join(' ')
+
+  return (
+    <Heading className={className}>
+      <span className={highlightClasses}>{children}</span>
+    </Heading>
   )
 }
 
@@ -109,9 +129,11 @@ function AboutPage() {
       {content.about.map((section) => (
         section.heading === 'Appreciation' ? (
           <AppreciationSection section={section} key={section.heading} />
+        ) : section.figures ? (
+          <PopulationSection section={section} key={section.heading} />
         ) : (
           <section className="content-section" key={section.heading}>
-            <h2>{section.heading}</h2>
+            <SectionHeading>{section.heading}</SectionHeading>
             {section.heading === 'Registration' ? (
               <p>
                 {section.paragraphs[0]}
@@ -132,10 +154,30 @@ function AboutPage() {
   )
 }
 
+function PopulationSection({ section }) {
+  return (
+    <section className="content-section population-section">
+      <SectionHeading>{section.heading}</SectionHeading>
+      <p>{section.introduction}</p>
+      <dl className="population-figures">
+        {section.figures.map(({ value, label }) => (
+          <div className="population-figure" key={label}>
+            <dt className="population-value">{value}</dt>
+            <dd className="population-label">{label}</dd>
+          </div>
+        ))}
+      </dl>
+      {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <p className="population-closing">{section.closing}</p>
+      <p className="population-note">{section.note}</p>
+    </section>
+  )
+}
+
 function AppreciationSection({ section }) {
   return (
     <section className="content-section appreciation-section">
-      <h2>{section.heading}</h2>
+      <SectionHeading>{section.heading}</SectionHeading>
       {section.introductionParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       <ul className="appreciation-executives">
         {section.executives.map(({ name, role }) => (
@@ -176,11 +218,11 @@ function AcademicSampleGroup({ heading, images = [], items = [] }) {
 
     return (
       <section className="academic-sample-group" key={heading}>
-        <h3>{heading}</h3>
+        <SectionHeading as="h3">{heading}</SectionHeading>
         <div className="question-level-list">
           {groupQuestionsByLevel(items).map(({ level, items: levelItems }) => (
             <section className="question-level" key={level}>
-              <h4>{level}</h4>
+              <SectionHeading as="h4">{level}</SectionHeading>
               <div className="academic-sample-grid">
                 {levelItems.map(({ title, file }) => {
                   if (file.toLowerCase().endsWith('.pdf')) {
@@ -224,7 +266,7 @@ function AcademicSampleGroup({ heading, images = [], items = [] }) {
 
   return (
     <section className="academic-sample-group" key={heading}>
-      <h3>{heading}</h3>
+      <SectionHeading as="h3">{heading}</SectionHeading>
       <div className="academic-sample-grid">
         {images.map(({ src, alt }) => (
           <a
@@ -260,11 +302,11 @@ function ProgrammesPage() {
   return (
     <InnerPage title="Programmes">
       <section className="content-section">
-        <h2>Academic pathway</h2>
+        <SectionHeading>Academic pathway</SectionHeading>
         <div className="pathway-groups">
           {pathway.groups.map(({ heading, description }) => (
             <div className="pathway-group" key={heading}>
-              <h3>{heading}</h3>
+              <SectionHeading as="h3">{heading}</SectionHeading>
               <p>{description}</p>
             </div>
           ))}
@@ -273,7 +315,7 @@ function ProgrammesPage() {
       </section>
 
       <section className="content-section">
-        <h2>{graduateMemorisation.heading}</h2>
+        <SectionHeading>{graduateMemorisation.heading}</SectionHeading>
         <p>{graduateMemorisation.introduction}</p>
         <ol className="graduate-memorisation-list">
           {graduateMemorisation.items.map((item) => <li key={item}>{item}</li>)}
@@ -282,11 +324,11 @@ function ProgrammesPage() {
       </section>
 
       <section className="content-section">
-        <h2>Subjects Offered</h2>
+        <SectionHeading>Subjects Offered</SectionHeading>
         <div className="subjects-grid">
           {subjects.map(({ heading, items }) => (
             <section className="subject-group" key={heading}>
-              <h3>{heading}</h3>
+              <SectionHeading as="h3">{heading}</SectionHeading>
               <ol>
                 {items.map((item) => <li key={item}>{item}</li>)}
               </ol>
@@ -297,7 +339,7 @@ function ProgrammesPage() {
       </section>
 
       <section className="content-section">
-        <h2>{weekend.heading}</h2>
+        <SectionHeading>{weekend.heading}</SectionHeading>
         <p>{weekend.introduction}</p>
         <dl className="programme-schedule">
           {weekend.schedule.map(({ day, time }) => (
@@ -311,7 +353,7 @@ function ProgrammesPage() {
       </section>
 
       <section className="content-section">
-        <h2>{musaabaqah.heading}</h2>
+        <SectionHeading>{musaabaqah.heading}</SectionHeading>
         {musaabaqah.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <ul>
           {musaabaqah.objectives.map((objective) => <li key={objective}>{objective}</li>)}
@@ -319,7 +361,7 @@ function ProgrammesPage() {
       </section>
 
       <section className="content-section academic-standards">
-        <h2>{academicStandards.heading}</h2>
+        <SectionHeading>{academicStandards.heading}</SectionHeading>
         {hasAcademicSamples && <p>{academicStandards.description}</p>}
         {academicStandards.groups.map((group) => (
           <AcademicSampleGroup {...group} key={group.heading} />
@@ -399,7 +441,7 @@ function AdmissionPage() {
   return (
     <InnerPage title={pageTitles.admission}>
       <section className="content-section">
-        <h2>{content.admission.heading}</h2>
+        <SectionHeading>{content.admission.heading}</SectionHeading>
         <p>{content.admission.introduction}</p>
         <ul>
           {content.admission.points.map((point) => (
