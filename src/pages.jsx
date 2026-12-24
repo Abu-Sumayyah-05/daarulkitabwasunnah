@@ -493,6 +493,21 @@ function GalleryPage() {
 
 function ContactPage() {
   const whatsappNumber = content.whatsapp.replace(/\D/g, '')
+  const support = content.contactSupport
+  const [copyStatus, setCopyStatus] = useState('idle')
+
+  async function handleCopyAccountNumber() {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API is unavailable')
+      }
+      await navigator.clipboard.writeText(support.accountNumber)
+      setCopyStatus('copied')
+    } catch (error) {
+      console.error('Unable to copy account number:', error)
+      setCopyStatus('error')
+    }
+  }
 
   return (
     <InnerPage title={pageTitles.contact}>
@@ -532,6 +547,41 @@ function ContactPage() {
           Chat on WhatsApp
         </a>
       )}
+      <section className="content-section contact-support">
+        <SectionHeading>{support.heading}</SectionHeading>
+        <h3>{support.subheading}</h3>
+        {support.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <p className="contact-support-enquiries">
+          <strong>{support.enquiriesLabel}</strong>{' '}
+          <a href={`tel:${support.enquiriesPhone}`}>{support.enquiriesPhone}</a>
+        </p>
+        <div className="contact-support-finance">
+          <h3>{support.financialSupportHeading}</h3>
+          <dl className="contact-support-finance-details">
+            <div>
+              <dt>{support.accountNameLabel}</dt>
+              <dd>{support.accountName}</dd>
+            </div>
+            <div>
+              <dt>{support.bankLabel}</dt>
+              <dd>{support.bank}</dd>
+            </div>
+            <div>
+              <dt>{support.accountNumberLabel}</dt>
+              <dd className="contact-support-account-number">{support.accountNumber}</dd>
+            </div>
+          </dl>
+          <button
+            className="button button-green"
+            type="button"
+            onClick={handleCopyAccountNumber}
+            aria-live="polite"
+          >
+            {copyStatus === 'copied' ? support.copiedLabel : support.copyButtonLabel}
+          </button>
+          {copyStatus === 'error' && <p className="contact-support-copy-error" role="status">{support.copyFailure}</p>}
+        </div>
+      </section>
     </InnerPage>
   )
 }

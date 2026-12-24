@@ -531,17 +531,19 @@ input:focus-visible {
 }
 
 .section-heading-highlight {
-  display: inline;
-  padding-inline: 0.12em;
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 0.4em;
   color: var(--color-ink);
-  background: var(--color-sun);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 13C50 7 120 5 198 4L190 11C130 12 70 14 8 18Z' fill='%23fccb12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0.45em;
 }
 
 .section-heading-highlight-green {
-  color: var(--color-clay);
-  background: var(--color-green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 13C50 7 120 5 198 4L190 11C130 12 70 14 8 18Z' fill='%2305713c'/%3E%3C/svg%3E");
 }
 
 .content-section h2 {
@@ -947,6 +949,59 @@ input:focus-visible {
 .contact-email {
   overflow-wrap: anywhere;
   word-break: break-all;
+}
+
+.contact-support {
+  margin-top: 40px;
+}
+
+.contact-support h3 {
+  margin: 18px 0 10px;
+}
+
+.contact-support-enquiries {
+  margin-top: 18px !important;
+}
+
+.contact-support-finance {
+  min-width: 0;
+  margin-top: 22px;
+  padding: 18px;
+  border: 2px solid var(--color-green);
+}
+
+.contact-support-finance h3 {
+  margin: 0 0 16px;
+}
+
+.contact-support-finance-details {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.contact-support-finance-details div {
+  min-width: 0;
+}
+
+.contact-support-finance-details dt {
+  font-weight: 800;
+}
+
+.contact-support-finance-details dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-support-account-number {
+  font-size: clamp(1.5rem, 8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  user-select: text;
+}
+
+.contact-support-copy-error {
+  margin-top: 12px !important;
 }
 
 .site-footer {
